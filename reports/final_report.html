@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Does a Better Neighbourhood Cost More?</title>
+<style>
+@page {
+  size: A4; margin: 19mm;
+  @top-right { content: "APARTMENT ASKING PRICES IN POLAND"; font: 8pt "DejaVu Sans"; color: #4c5d66; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "DejaVu Sans"; color: #4c5d66; }
+}
+body { font: 10.5pt/1.43 "DejaVu Serif", serif; color: #182631; }
+.page + .page { break-before: page; }
+h1,h2,h3 { font-family: "DejaVu Sans", sans-serif; color: #183f51; line-height: 1.2; break-after: avoid; }
+h1 { font-size: 23pt; margin: 4mm 0 4mm; }
+h2 { font-size: 15pt; margin: 0 0 4mm; }
+h3 { font-size: 11pt; margin: 5mm 0 2mm; }
+p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+.title-block { padding-bottom: 5mm; border-bottom: 1pt solid #557c8a; margin-bottom: 6mm; }
+.kicker { font: 9pt "DejaVu Sans"; letter-spacing: .45pt; color: #4c5d66; }
+.authors { font: 10.5pt "DejaVu Sans"; }
+table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 9pt; font-variant-numeric: tabular-nums; break-inside: avoid; }
+caption, figcaption { font: 9pt/1.35 "DejaVu Sans"; text-align: left; color: #384b56; margin: 1.5mm 0; }
+td, th { padding: 1.4mm 1.5mm; border-bottom: .4pt solid #c5d0d4; text-align: right; }
+thead th { color: #183f51; background: #eaf1f3; }
+td:first-child, th:first-child { text-align: left; }
+.eq { text-align: center; background: #eff4f5; padding: 2mm; margin: 2mm 0 3mm; }
+figure { margin: 4mm 0; break-inside: avoid; }
+figure img { display: block; width: 100%; object-fit: contain; }
+.main-figure img { height: 58mm; }
+.appendix-figure img { height: 43mm; }
+.compact td, .compact th { padding: 1mm; }
+a { color: #205971; text-decoration: none; }
+li { margin-bottom: 1.4mm; }
+</style>
+
+<section class="page">
+<header class="title-block">
+<p class="kicker">STATISTICS · MINI-RESEARCH PROJECT · 6 DECEMBER 2026</p>
+<h1>Does a Better Neighbourhood Cost More? Amenities, Distance to City Centre, and Apartment Prices in Poland</h1>
+<p class="authors">Solomiia Leshchuk · Maksym Kyba · Olena Kulyniak</p>
+</header>
+<h2>1. Research Topic and Objective</h2>
+<p>Apartment listings combine neighbourhood amenities, accessibility and city-specific market conditions. A pooled comparison can therefore give a different impression from a comparison within one city. We ask how the number of nearby amenities and distance to the city centre relate to asking prices per square metre, and whether the patterns persist once we account for which city a listing is in.</p>
+<h2>2. Data Description and Exploratory Data Analysis</h2>
+<p>We use Krzysztof Jamroz’s <em>Apartment Prices in Poland</em> dataset (Kaggle, version 9). January 2024 contains <strong>15,521</strong> unique listing IDs across 15 cities. February contains 16,361 unique IDs. The snapshots share <strong>9,192 IDs</strong>, equal to <strong>56.18%</strong> of February and 59.22% of January. Restricting the study to January prevents repeated counting of these listings across months. Listings can still share a building or neighbourhood, and multiple IDs may describe the same property. The data record asking prices, so conclusions apply to listed offers.</p>
+<p>All January rows passed the missingness, duplicate and validity checks. We divide asking price in PLN by floor area in m² to obtain <code>price_per_m2</code> and take its natural logarithm to obtain <code>log_price_per_m2</code>. <code>poiCount</code> counts points of interest within 500 metres, <code>centreDistance</code> is distance to the city centre in kilometres, and <code>city</code> identifies the market.</p>
+<table>
+<caption>Table 1. January descriptive statistics (n = 15,521).</caption>
+<thead><tr><th>Variable</th><th>Mean</th><th>Median</th><th>SD</th><th>Q1–Q3</th><th>Skewness</th></tr></thead>
+<tbody>
+<tr><td>Price, PLN/m²</td><td>13,747.11</td><td>13,158.59</td><td>5,067.84</td><td>9,905.66–17,009.56</td><td>0.532103</td></tr>
+<tr><td>Log price</td><td>9.457908</td><td>9.484830</td><td>0.384071</td><td>9.200862–9.741531</td><td>−0.288621</td></tr>
+<tr><td>Nearby POIs</td><td>21.2092</td><td>14</td><td>25.2699</td><td>7–25</td><td>2.908624</td></tr>
+<tr><td>Distance, km</td><td>4.248463</td><td>3.85</td><td>2.821324</td><td>1.89–6.07</td><td>0.780343</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<section class="page">
+<h3>Exploratory evidence on price and location</h3>
+<p>The price distribution has a right tail. Logging price compresses that tail and reduces absolute skewness from 0.532 to 0.289. There are <strong>770 listings with zero POIs</strong> (4.96%) and 410 with more than 100 (2.64%). Their median prices are 11,178.58 and 18,785.71 PLN/m², respectively, versus 13,202.73 PLN/m² for listings with 1–100 POIs. Both tails are retained.</p>
+<figure class="main-figure">
+<img src="../figures/01_price_distribution.png" alt="Price and log-price histograms">
+<figcaption><strong>Figure 1.</strong> January asking prices per m² before and after logging. The raw scale is shown at left and the natural-log scale at right. The vertical axis counts listings.</figcaption>
+</figure>
+<figure class="main-figure">
+<img src="../figures/03_prices_by_city.png" alt="Box plots of prices by city">
+<figcaption><strong>Figure 2.</strong> Asking price per m² by city, ordered by median. Boxes show the interquartile range, with median lines and individual markers for points beyond the whiskers.</figcaption>
+</figure>
+<p>Warsaw contributes <strong>4,431 listings (28.55%, about 29%)</strong>, compared with Kraków’s 2,315 (14.92%) and Rzeszów’s 154 (0.99%). Median price and distance are 17,123.29 PLN/m² and 5.63 km in Warsaw, and 6,238.06 PLN/m² and 1.77 km in Radom. Median POI counts are 16 in Warsaw and 3.5 in Gdynia. The differences in both predictors and price make city a potential confounder and motivate the within-city comparisons.</p>
+<p>For log price, pooled Pearson correlations are 0.185765 with POIs and 0.122723 with distance. Spearman correlations are 0.180240 and 0.096574. After centring within city, the Pearson correlations are 0.211627 and −0.299840, respectively. The change in direction for distance motivates a formal pooled comparison followed by a check of city composition.</p>
+</section>
+
+<section class="page">
+<h2>3. Research Hypotheses</h2>
+<h3>H1 · Amenities</h3>
+<p>Are apartments with more nearby points of interest listed at higher prices per square metre? Let <em>x</em> be POI count. We model <em>Y</em> = β₀ + β₁<em>x</em> + ε, first with price per m² as the outcome and then with its natural logarithm.</p>
+<p class="eq"><em>H</em>₀: β₁ = 0 &nbsp;&nbsp; versus &nbsp;&nbsp; <em>H</em>₁: β₁ &gt; 0 &nbsp;&nbsp; (α = 0.05)</p>
+<h3>H2 · Distance to the city centre</h3>
+<p>Does mean log asking price per square metre differ between listings nearer to and farther from the city centre? The global median splits listings into near (≤ 3.85 km) and far (&gt; 3.85 km). Let μ<sub>near</sub> and μ<sub>far</sub> be group means of log price.</p>
+<p class="eq"><em>H</em>₀: μ<sub>near</sub> = μ<sub>far</sub> &nbsp;&nbsp; versus &nbsp;&nbsp; <em>H</em>₁: μ<sub>near</sub> ≠ μ<sub>far</sub> &nbsp;&nbsp; (α = 0.05)</p>
+<h2>4. Statistical Methodology and Test Justification</h2>
+<h3>OLS and inference for the amenities slope</h3>
+<p>OLS estimates the average linear association across the observed POI range by minimizing squared residuals. We compute the slope as <em>S</em><sub>xy</sub>/<em>S</em><sub>xx</sub> and test it using <em>t</em> = β̂₁/SE(β̂₁) with <em>n</em> − 2 degrees of freedom under the classical model. The hypothesized direction motivates the upper-tail test. We report two-sided 95% confidence intervals and check the manual estimates against SciPy.</p>
+<p>Residuals versus fitted values assess linearity and constant variance. Normal Q–Q plots assess the residual distribution. Independence depends on the sampling process and is not established by these plots. We fit separate city slopes and a sensitivity model with city fixed effects, <em>Y</em> = α<sub>city</sub> + β<em>x</em> + ε, which allows a city-specific intercept and estimates a common within-city slope.</p>
+<h3>Welch’s test and distance sensitivity analyses</h3>
+<p>Welch’s test compares the difference in mean log prices against its estimated standard error √(s²<sub>near</sub>/n<sub>near</sub> + s²<sub>far</sub>/n<sub>far</sub>). The sample variances differ by a factor of 2.04, so we use separate variance estimates and Welch–Satterthwaite degrees of freedom. With over 7,700 observations in each primary group, finite variances and sufficiently independent sampling support a central limit approximation for the group means. That approximation cannot resolve spatial dependence or account for uncertainty in the estimated cutoff.</p>
+<p>The estimand is near minus far. For a log difference Δ, 100(e<sup>Δ</sup> − 1) expresses the relative difference between geometric means. We repeat the test for &lt; 2 km versus &gt; 6 km and compare the results with a normal reference. We also compare each city’s own median split and continuous-distance slopes, then apply common city weights at the unchanged 3.85 km cutoff on the subset of cities represented in both groups.</p>
+</section>
+
+<section class="page">
+<h2>5. Results and Conclusions</h2>
+<h3>5.1 Amenities and asking prices</h3>
+<p>The primary fit is <strong>pricê = 12,785.926666 + 45.319365 × POI</strong> in PLN/m². The log-scale fit is <strong>log(price)̂ = 9.398026 + 0.002823400 × POI</strong>. Both pooled models use 15,521 rows with 15,519 residual degrees of freedom. The upper-tail tests reject the zero-slope null under classical assumptions.</p>
+<table>
+<caption>Table 2. Pooled OLS estimates for POI count. Intervals are two-sided.</caption>
+<thead><tr><th>Outcome</th><th>Slope</th><th>SE</th><th>t</th><th>One-sided p</th><th>95% CI</th><th>R²</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td>45.319365</td><td>1.568217</td><td>28.898651</td><td>3.27672 × 10<sup>−179</sup></td><td>[42.245476, 48.393254]</td><td>0.051066</td></tr>
+<tr><td>Log price</td><td>0.002823400</td><td>0.000119881</td><td>23.551656</td><td>7.77953 × 10<sup>−121</sup></td><td>[0.002588419, 0.003058381]</td><td>0.034509</td></tr>
+</tbody>
+</table>
+<p>The pooled slope amounts to <strong>45.32 PLN/m² per additional POI</strong>. The log-scale slope implies a 0.282739% increase per POI in fitted geometric mean price. POI count alone explains about 5.11% of the variation in price and 3.45% of the variation in log price. Each R² describes variation on its own response scale.</p>
+<h3>City adjustment and model assumptions</h3>
+<table>
+<caption>Table 3. Common within-city POI slopes from models with city fixed effects.</caption>
+<thead><tr><th>Outcome</th><th>Slope</th><th>Classical SE</th><th>95% CI</th><th>R²</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td>35.023351</td><td>1.068725</td><td>[32.928524, 37.118177]</td><td>0.566971</td></tr>
+<tr><td>Log price</td><td>0.001953699</td><td>0.000072460</td><td>[0.001811668, 0.002095730]</td><td>0.653415</td></tr>
+</tbody>
+</table>
+<p>Adding city intercepts attenuates the slope by 22.72% on the price scale and 30.80% on the log scale. The city-adjusted log model has R² = 0.653415. The increase reflects the explanatory contribution of the city indicators as well as the POI term. The adjusted log slope represents a 0.195561% increase in fitted geometric mean price per POI.</p>
+<p>Separate price-scale fits have positive slopes in eight cities and negative slopes in seven. Łódź has the lowest slope (−25.03 PLN/m² per POI), and Gdynia has the highest (+81.27). These descriptive fits indicate heterogeneity, while differences in sample size and POI ranges limit direct comparisons. A single common within-city coefficient summarizes those markets.</p>
+<p>Residual spread changes across fitted values in both pooled regressions, especially on the log scale. High POI values are sparse, limiting assessment of linearity there, and both Q–Q plots depart from the reference line in the tails. Shared buildings and neighbourhoods may also induce correlated errors. The classical intervals and p-values are nominal. Appendix B supplies the diagnostic plots.</p>
+</section>
+
+<section class="page">
+<h3>5.2 Distance to the centre and asking prices</h3>
+<table>
+<caption>Table 4. January groups at the 3.85 km global median.</caption>
+<thead><tr><th>Group</th><th>n</th><th>Mean log price</th><th>Log variance</th><th>Log SD</th><th>Geometric mean, PLN/m²</th></tr></thead>
+<tbody>
+<tr><td>Near</td><td>7,767</td><td>9.414713</td><td>0.195340</td><td>0.441973</td><td>12,267.55</td></tr>
+<tr><td>Far</td><td>7,754</td><td>9.501176</td><td>0.095879</td><td>0.309643</td><td>13,375.45</td></tr>
+</tbody>
+</table>
+<p>The primary Welch test estimates Δ = <strong>−0.086463</strong> log points (SE 0.006125), with <em>t</em> = <strong>−14.116557</strong>, df = 13,911.270437 and two-sided <em>p</em> = 6.13281 × 10<sup>−45</sup>. The 95% interval is [−0.098469, −0.074458] log points. The near group’s geometric mean asking price is <strong>8.28% lower</strong> (95% CI [−9.38%, −7.18%]). The nominal test rejects equality.</p>
+<p>The direction persists with &lt; 2 km versus &gt; 6 km (4,092 versus 3,992 listings). The estimate is −0.107427 log points, or <strong>−10.19%</strong>, with <em>t</em> = −12.635316, df = 6,596.183539 and <em>p</em> = 3.53122 × 10<sup>−36</sup>. That subset excludes 7,437 listings. Normal-reference checks yield the same decisions with closely matching intervals (Appendix B). The checks use the same data and assumptions.</p>
+<h3>City composition reverses the pooled contrast</h3>
+<p>With each city’s own median, near listings are more expensive in <strong>10 of 15 cities</strong>. The range is −8.58% in Szczecin to +25.32% in Kraków. This compares proximity relative to each market’s distribution. To isolate composition at the same cutoff, we return to the global 3.85 km groups. Warsaw supplies 16.52% of the near group and 40.60% of the far group. Radom contributes 249 near listings and has no far listings.</p>
+<table>
+<caption>Table 5. Near-minus-far contrast at the unchanged 3.85 km cutoff.</caption>
+<thead><tr><th>Comparison</th><th>Cities</th><th>Log contrast</th><th>Geometric difference</th></tr></thead>
+<tbody>
+<tr><td>Pooled, all listings</td><td>15</td><td>−0.086463</td><td>−8.28%</td></tr>
+<tr><td>Pooled, common support</td><td>14</td><td>−0.064864</td><td>−6.28%</td></tr>
+<tr><td>Common city weights, same support</td><td>14</td><td>+0.124762</td><td>+13.29%</td></tr>
+</tbody>
+</table>
+<p>The standardized estimate weights each within-city log contrast by the city’s share of all listings on common support. Changing only the weights changes the sign, a Simpson-type reversal. At the fixed cutoff, 10 of the 14 within-city contrasts are positive and four are negative. Those mixed signs distinguish this result from the classical case in which every comparable stratum reverses.</p>
+<p>The pooled continuous-distance slope is +0.016706 log points per km (R² = 0.015061), while 10 of the 15 city-specific slopes are negative. Kraków’s slope is −0.054222 per km, and Warsaw’s is −0.033786 per km. These descriptive fits confirm that aggregate and local patterns can differ.</p>
+</section>
+
+<section class="page">
+<h3>5.3 Overall conclusions</h3>
+<p><strong>Amenities.</strong> The evidence supports a positive pooled association between POI count and asking price. The per-POI change is small relative to the market’s overall price variation, and city adjustments attenuate the estimated association. City-specific signs differ, so the pooled slope provides a limited description of individual markets.</p>
+<p><strong>Distance.</strong> Pooled near and far listings differ in mean log price, with lower near-group prices in both distance splits. For the 14 cities with both groups at the global cutoff, the result reverses after standardization. Which cities make up the two groups matters to the direction and practical interpretation of the contrast.</p>
+<p><strong>Statistical and practical significance.</strong> The large sample yields precise nominal estimates and small p-values under the stated assumptions. For perspective, the pooled amenities slope corresponds to roughly 0.28% per POI on the geometric scale, while the pooled distance split compares groups whose geometric means differ by about 1,108 PLN/m². The latter contrast moves in the opposite direction once city weights are shared. Practical interpretation should therefore specify the scale, the comparison groups and the market composition.</p>
+<h3>Limitations and future research</h3>
+<p>This is an observational study of a single month of asking prices from one listing source. The coverage and probability of selection are unknown. Apartment characteristics, neighbourhood conditions and local supply may affect both location-related predictors and price. Even after adjusting for city, within-city confounding can remain. Geographic dependence and relisting under different IDs may affect uncertainty, and the median split discards variation in continuous distance.</p>
+<p>A joint model of POI count and continuous distance could include city effects, nonlinear terms and property characteristics such as size, rooms and building age. Spatial or cluster-aware uncertainty could address dependence at the building or neighbourhood level. Additional months with property-level deduplication and transaction records would help separate market composition, seasonality and the gap between asking and final sale prices. Causal effects would require a design that addresses how properties and amenities come to be located where they are.</p>
+</section>
+
+<section class="page">
+<h2>References and Appendices</h2>
+<h3>References</h3>
+<ol>
+<li>Jamroz, K. (2024). <em>Apartment Prices in Poland</em>, version 9. <a href="https://www.kaggle.com/datasets/krzysztofjamroz/apartment-prices-in-poland">Kaggle dataset</a>.</li>
+<li>Welch, B. L. (1947). The generalization of ‘Student’s’ problem when several different population variances are involved. <em>Biometrika</em>, 34(1–2), 28–35. <a href="https://doi.org/10.1093/biomet/34.1-2.28">DOI</a>.</li>
+<li>Simpson, E. H. (1951). The interpretation of interaction in contingency tables. <em>Journal of the Royal Statistical Society: Series B</em>, 13(2), 238–241. <a href="https://doi.org/10.1111/j.2517-6161.1951.tb00088.x">DOI</a>.</li>
+<li>SciPy developers. <em>Statistical functions</em>. <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html">Linear regression</a> and <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html">two-sample t-test</a>.</li>
+<li>Statsmodels developers. <em>Formula-based ordinary least squares</em>. <a href="https://www.statsmodels.org/stable/generated/statsmodels.formula.api.ols.html">statsmodels documentation</a>.</li>
+</ol>
+<h3>Appendix A. All 15 city markets</h3>
+<table class="compact">
+<caption>Table A1. City composition, median measures and city-specific estimates. Local gap is the geometric near-minus-far percentage difference from the city’s own distance median. Distance slope uses log price.</caption>
+<thead><tr><th>City</th><th>n</th><th>Share %</th><th>Median PLN/m²</th><th>Median km</th><th>Median POIs</th><th>POI slope</th><th>Local gap %</th><th>Log/km</th></tr></thead>
+<tbody>
+<tr><td>Warsaw</td><td>4,431</td><td>28.55</td><td>17,123.29</td><td>5.63</td><td>16</td><td>+69.46</td><td>+21.85</td><td>-0.03379</td></tr>
+<tr><td>Kraków</td><td>2,315</td><td>14.92</td><td>15,789.47</td><td>3.83</td><td>15</td><td>+31.80</td><td>+25.32</td><td>-0.05422</td></tr>
+<tr><td>Wrocław</td><td>1,739</td><td>11.20</td><td>12,562.81</td><td>3.1</td><td>13</td><td>+18.44</td><td>+7.07</td><td>-0.01846</td></tr>
+<tr><td>Gdańsk</td><td>1,653</td><td>10.65</td><td>13,977.78</td><td>5.16</td><td>11</td><td>+43.86</td><td>+7.50</td><td>-0.01853</td></tr>
+<tr><td>Łódź</td><td>1,208</td><td>7.78</td><td>8,006.68</td><td>3.285</td><td>13</td><td>-25.03</td><td>-7.95</td><td>+0.01767</td></tr>
+<tr><td>Bydgoszcz</td><td>747</td><td>4.81</td><td>7,567.57</td><td>1.72</td><td>14</td><td>-17.00</td><td>-5.60</td><td>+0.01746</td></tr>
+<tr><td>Gdynia</td><td>692</td><td>4.46</td><td>12,298.35</td><td>3.62</td><td>3.5</td><td>+81.27</td><td>+23.63</td><td>-0.04989</td></tr>
+<tr><td>Poznań</td><td>611</td><td>3.94</td><td>10,756.76</td><td>3.05</td><td>13</td><td>+10.40</td><td>+2.78</td><td>-0.01139</td></tr>
+<tr><td>Szczecin</td><td>537</td><td>3.46</td><td>8,565.68</td><td>2.89</td><td>12</td><td>-17.58</td><td>-8.58</td><td>+0.00835</td></tr>
+<tr><td>Katowice</td><td>424</td><td>2.73</td><td>7,856.40</td><td>2.755</td><td>9</td><td>+5.85</td><td>+13.72</td><td>-0.02538</td></tr>
+<tr><td>Lublin</td><td>401</td><td>2.58</td><td>8,986.69</td><td>2.71</td><td>16</td><td>-0.13</td><td>-0.94</td><td>+0.01429</td></tr>
+<tr><td>Radom</td><td>249</td><td>1.60</td><td>6,238.06</td><td>1.77</td><td>16</td><td>-3.78</td><td>-2.51</td><td>+0.01387</td></tr>
+<tr><td>Białystok</td><td>186</td><td>1.20</td><td>9,116.70</td><td>1.895</td><td>17</td><td>+16.00</td><td>+4.07</td><td>-0.02588</td></tr>
+<tr><td>Częstochowa</td><td>174</td><td>1.12</td><td>6,403.20</td><td>2.96</td><td>8</td><td>-16.28</td><td>+6.08</td><td>-0.00643</td></tr>
+<tr><td>Rzeszów</td><td>154</td><td>0.99</td><td>9,841.61</td><td>2.29</td><td>12</td><td>-0.85</td><td>+5.55</td><td>-0.02245</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="page">
+<h2>Appendix B. Diagnostics and sensitivity</h2>
+<table class="compact">
+<caption>Table B1. Distance sensitivity tests. All contrasts are near minus far.</caption>
+<thead><tr><th>Groups / reference</th><th>Statistic</th><th>df</th><th>Two-sided p</th><th>95% CI (log)</th><th>95% CI (geometric)</th></tr></thead>
+<tbody>
+<tr><td>Median / Welch</td><td>−14.116557</td><td>13,911.270437</td><td>6.13281 × 10<sup>−45</sup></td><td>[−0.098469, −0.074458]</td><td>[−9.38%, −7.18%]</td></tr>
+<tr><td>Fixed / Welch</td><td>−12.635316</td><td>6,596.183539</td><td>3.53122 × 10<sup>−36</sup></td><td>[−0.124094, −0.090760]</td><td>[−11.67%, −8.68%]</td></tr>
+<tr><td>Median / Normal</td><td>−14.116557</td><td>—</td><td>3.00311 × 10<sup>−45</sup></td><td>[−0.098468, −0.074459]</td><td>[−9.38%, −7.18%]</td></tr>
+<tr><td>Fixed / Normal</td><td>−12.635316</td><td>—</td><td>1.34851 × 10<sup>−36</sup></td><td>[−0.124091, −0.090763]</td><td>[−11.67%, −8.68%]</td></tr>
+</tbody>
+</table>
+<table class="compact">
+<caption>Table B2. Summary of pooled-model diagnostics.</caption>
+<thead><tr><th>Diagnostic</th><th>Observed pattern</th><th>Implication</th></tr></thead>
+<tbody>
+<tr><td>POI residuals vs. fitted</td><td>Changing spread and sparse high fits</td><td>Classical constant-variance inference is tentative</td></tr>
+<tr><td>POI residual Q–Q</td><td>Departures in both tails</td><td>Exact normal-error inference is doubtful</td></tr>
+<tr><td>Distance residuals by distance</td><td>Changing mean sign; SD declines from 0.472 to 0.269 across quartile groups</td><td>A single pooled line obscures structure</td></tr>
+<tr><td>Listing dependence</td><td>Possible shared building or neighbourhood</td><td>Plot-based checks cannot establish independence</td></tr>
+</tbody>
+</table>
+<figure class="appendix-figure">
+<img src="../figures/amenities_residuals.png" alt="Residuals against fitted values for the raw and log amenities models">
+<figcaption><strong>Figure B1.</strong> Residuals versus fitted values on the price and log-price scales.</figcaption>
+</figure>
+<figure class="appendix-figure">
+<img src="../figures/amenities_qq.png" alt="Normal Q–Q plots for amenities model residuals">
+<figcaption><strong>Figure B2.</strong> Normal Q–Q plots for residuals from the two pooled POI regressions.</figcaption>
+</figure>
+</section>
+
+<section class="page">
+<h3>Appendix B continued</h3>
+<figure>
+<img style="height: 82mm" src="../figures/distance_city_effects.png" alt="City-specific relative price differences for the local median split">
+<figcaption><strong>Figure B3.</strong> Within-city geometric price differences using each city’s own median. Bars to the right of zero indicate higher prices in the near group.</figcaption>
+</figure>
+<figure>
+<img style="height: 77mm" src="../figures/distance_robustness_comparison.png" alt="Welch estimates and intervals at the median and at fixed distance cutoffs">
+<figcaption><strong>Figure B4.</strong> Welch estimates and 95% intervals under the global-median and fixed-cutoff comparisons. Negative values indicate lower geometric mean prices in the near group.</figcaption>
+</figure>
+</section>
+</html>

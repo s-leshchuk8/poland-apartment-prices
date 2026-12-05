@@ -4,6 +4,25 @@
 
 [Фінальний англомовний звіт](report.md) об’єднує опис даних, EDA, перевірку обох гіпотез і висновки.
 
+## Фінальний пакет для здачі
+
+- [Фінальний PDF-звіт](final_report.pdf) — 6 сторінок основного тексту, 9 сторінок разом із джерелами та додатками.
+- [Об’єднаний Jupyter Notebook](final_project_notebook.ipynb) — усі три частини, додаткова регресія з фіксованими ефектами міста і збережені результати виконання.
+
+Після встановлення залежностей відтворіть ноутбук із кореня репозиторію:
+
+```sh
+python build_final_notebook.py
+jupyter nbconvert --to notebook --execute --inplace final_project_notebook.ipynb
+```
+
+Редагований макет PDF збережено в [reports/final_report.html](reports/final_report.html). Для переверстки використайте WeasyPrint 70.0, Pango і шрифти DejaVu:
+
+```sh
+python -m pip install weasyprint==70.0
+weasyprint reports/final_report.html final_report.pdf
+```
+
 ## Команда
 
 - **Solomiia Leshchuk** — підготовка спільного датасету, перевірка відтворюваності та розвідувальний аналіз.
