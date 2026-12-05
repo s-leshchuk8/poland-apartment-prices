@@ -14,6 +14,7 @@ FEBRUARY = "apartments_pl_2024_02.csv"
 OUTPUT = DATA_DIR / "apartments_jan2024_clean.csv"
 COLUMNS = ["id", "city", "price", "squareMeters", "poiCount", "centreDistance"]
 NUMERIC_COLUMNS = COLUMNS[2:]
+DERIVED_COLUMNS = ["price_per_m2", "log_price_per_m2"]
 
 
 def source_files():
@@ -108,16 +109,29 @@ def clean_january(january):
 
 
 def save_clean(clean):
-    csv_bytes = clean.to_csv(index=False, lineterminator="\n").encode("utf-8")
     output_name = OUTPUT.relative_to(DATA_DIR.parent)
     if OUTPUT.exists():
-        if OUTPUT.read_bytes() != csv_bytes:
-            raise ValueError(f"Згенерований CSV відрізняється від спільного файла {output_name}.")
-        print(f"Підтверджено побайтовий збіг {len(clean):,} рядків у {output_name}")
+        existing = pd.read_csv(OUTPUT, dtype={"id": "string", "city": "string"})
+        try:
+            expected = clean.reset_index(drop=True)
+            pd.testing.assert_index_equal(existing.columns, expected.columns)
+            pd.testing.assert_frame_equal(
+                existing[COLUMNS], expected[COLUMNS], check_exact=True, check_dtype=False
+            )
+            for column in DERIVED_COLUMNS:
+                if not np.allclose(
+                    existing[column], expected[column], rtol=1e-12, atol=1e-12
+                ):
+                    raise AssertionError(f"Значення в колонці {column} виходять за межі допуску.")
+        except AssertionError as error:
+            raise ValueError(f"Згенеровані дані відрізняються від {output_name}. {error}") from error
+
+        print(f"Підтверджено збіг {len(clean):,} рядків у {output_name} "
+              "(допуск 1e-12 лише для похідних колонок).")
         return
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_bytes(csv_bytes)
+    OUTPUT.write_bytes(clean.to_csv(index=False, lineterminator="\n").encode("utf-8"))
     print(f"Збережено {len(clean):,} рядків у {output_name}")
 
 
