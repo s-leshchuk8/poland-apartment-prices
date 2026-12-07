@@ -69,7 +69,7 @@ li { margin-bottom: 1.4mm; }
 <figcaption><strong>Figure 2.</strong> Asking price per m² by city, ordered by median. Boxes show the interquartile range, with median lines and individual markers for points beyond the whiskers.</figcaption>
 </figure>
 <p>Warsaw contributes <strong>4,431 listings (28.55%, about 29%)</strong>, compared with Kraków’s 2,315 (14.92%) and Rzeszów’s 154 (0.99%). Median price and distance are 17,123.29 PLN/m² and 5.63 km in Warsaw, and 6,238.06 PLN/m² and 1.77 km in Radom. Median POI counts are 16 in Warsaw and 3.5 in Gdynia. The differences in both predictors and price make city a potential confounder and motivate the within-city comparisons.</p>
-<p>For log price, pooled Pearson correlations are 0.185765 with POIs and 0.122723 with distance. Spearman correlations are 0.180240 and 0.096574. After centring within city, the Pearson correlations are 0.211627 and −0.299840, respectively. The change in direction for distance motivates a formal pooled comparison followed by a check of city composition.</p>
+<p>For log price, pooled Pearson correlations are 0.185765 with POIs and 0.122723 with distance. After centring within city, the Pearson correlations are 0.211627 and −0.299840, respectively. The change in direction for distance motivates a formal pooled comparison followed by a check of city composition.</p>
 </section>
 
 <section class="page">
@@ -83,10 +83,10 @@ li { margin-bottom: 1.4mm; }
 <h2>4. Statistical Methodology and Test Justification</h2>
 <h3>OLS and inference for the amenities slope</h3>
 <p>OLS estimates the average linear association across the observed POI range by minimizing squared residuals. We compute the slope as <em>S</em><sub>xy</sub>/<em>S</em><sub>xx</sub> and test it using <em>t</em> = β̂₁/SE(β̂₁) with <em>n</em> − 2 degrees of freedom under the classical model. The hypothesized direction motivates the upper-tail test. We report two-sided 95% confidence intervals and check the manual estimates against SciPy.</p>
-<p>Residuals versus fitted values assess linearity and constant variance. Normal Q–Q plots assess the residual distribution. Independence depends on the sampling process and is not established by these plots. We fit separate city slopes and a sensitivity model with city fixed effects, <em>Y</em> = α<sub>city</sub> + β<em>x</em> + ε, which allows a city-specific intercept and estimates a common within-city slope.</p>
+<p>Residuals versus fitted values assess linearity and constant variance. Normal Q–Q plots assess the residual distribution. Independence depends on the sampling process and is not established by these plots. We fit separate city slopes for descriptive comparison.</p>
 <h3>Welch’s test and distance sensitivity analyses</h3>
 <p>Welch’s test compares the difference in mean log prices against its estimated standard error √(s²<sub>near</sub>/n<sub>near</sub> + s²<sub>far</sub>/n<sub>far</sub>). The sample variances differ by a factor of 2.04, so we use separate variance estimates and Welch–Satterthwaite degrees of freedom. With over 7,700 observations in each primary group, finite variances and sufficiently independent sampling support a central limit approximation for the group means. That approximation cannot resolve spatial dependence or account for uncertainty in the estimated cutoff.</p>
-<p>The estimand is near minus far. For a log difference Δ, 100(e<sup>Δ</sup> − 1) expresses the relative difference between geometric means. We repeat the test for &lt; 2 km versus &gt; 6 km and compare the results with a normal reference. We also compare each city’s own median split and continuous-distance slopes, then apply common city weights at the unchanged 3.85 km cutoff on the subset of cities represented in both groups.</p>
+<p>The estimand is near minus far. For a log difference Δ, 100(e<sup>Δ</sup> − 1) expresses the relative difference between geometric means. We repeat the test for &lt; 2 km versus &gt; 6 km. We also compare each city’s own median split and continuous-distance slopes, then apply common city weights at the unchanged 3.85 km cutoff on the subset of cities represented in both groups.</p>
 </section>
 
 <section class="page">
@@ -102,24 +102,15 @@ li { margin-bottom: 1.4mm; }
 </tbody>
 </table>
 <p>The pooled slope amounts to <strong>45.32 PLN/m² per additional POI</strong>. The log-scale slope implies a 0.282739% increase per POI in fitted geometric mean price. POI count alone explains about 5.11% of the variation in price and 3.45% of the variation in log price. Each R² describes variation on its own response scale.</p>
-<h3>City adjustment and model assumptions</h3>
-<table>
-<caption>Table 3. Common within-city POI slopes from models with city fixed effects.</caption>
-<thead><tr><th>Outcome</th><th>Slope</th><th>Classical SE</th><th>95% CI</th><th>R²</th></tr></thead>
-<tbody>
-<tr><td>Price</td><td>35.023351</td><td>1.068725</td><td>[32.928524, 37.118177]</td><td>0.566971</td></tr>
-<tr><td>Log price</td><td>0.001953699</td><td>0.000072460</td><td>[0.001811668, 0.002095730]</td><td>0.653415</td></tr>
-</tbody>
-</table>
-<p>Adding city intercepts attenuates the slope by 22.72% on the price scale and 30.80% on the log scale. The city-adjusted log model has R² = 0.653415. The increase reflects the explanatory contribution of the city indicators as well as the POI term. The adjusted log slope represents a 0.195561% increase in fitted geometric mean price per POI.</p>
-<p>Separate price-scale fits have positive slopes in eight cities and negative slopes in seven. Łódź has the lowest slope (−25.03 PLN/m² per POI), and Gdynia has the highest (+81.27). These descriptive fits indicate heterogeneity, while differences in sample size and POI ranges limit direct comparisons. A single common within-city coefficient summarizes those markets.</p>
+<h3>City comparisons and model assumptions</h3>
+<p>Separate price-scale fits have positive slopes in eight cities and negative slopes in seven. Łódź has the lowest slope (−25.03 PLN/m² per POI), and Gdynia has the highest (+81.27). These descriptive fits indicate heterogeneity, while differences in sample size and POI ranges limit direct comparisons.</p>
 <p>Residual spread changes across fitted values in both pooled regressions, especially on the log scale. High POI values are sparse, limiting assessment of linearity there, and both Q–Q plots depart from the reference line in the tails. Shared buildings and neighbourhoods may also induce correlated errors. The classical intervals and p-values are nominal. Appendix B supplies the diagnostic plots.</p>
 </section>
 
 <section class="page">
 <h3>5.2 Distance to the centre and asking prices</h3>
 <table>
-<caption>Table 4. January groups at the 3.85 km global median.</caption>
+<caption>Table 3. January groups at the 3.85 km global median.</caption>
 <thead><tr><th>Group</th><th>n</th><th>Mean log price</th><th>Log variance</th><th>Log SD</th><th>Geometric mean, PLN/m²</th></tr></thead>
 <tbody>
 <tr><td>Near</td><td>7,767</td><td>9.414713</td><td>0.195340</td><td>0.441973</td><td>12,267.55</td></tr>
@@ -127,11 +118,11 @@ li { margin-bottom: 1.4mm; }
 </tbody>
 </table>
 <p>The primary Welch test estimates Δ = <strong>−0.086463</strong> log points (SE 0.006125), with <em>t</em> = <strong>−14.116557</strong>, df = 13,911.270437 and two-sided <em>p</em> = 6.13281 × 10<sup>−45</sup>. The 95% interval is [−0.098469, −0.074458] log points. The near group’s geometric mean asking price is <strong>8.28% lower</strong> (95% CI [−9.38%, −7.18%]). The nominal test rejects equality.</p>
-<p>The direction persists with &lt; 2 km versus &gt; 6 km (4,092 versus 3,992 listings). The estimate is −0.107427 log points, or <strong>−10.19%</strong>, with <em>t</em> = −12.635316, df = 6,596.183539 and <em>p</em> = 3.53122 × 10<sup>−36</sup>. That subset excludes 7,437 listings. Normal-reference checks yield the same decisions with closely matching intervals (Appendix B). The checks use the same data and assumptions.</p>
+<p>The direction persists with &lt; 2 km versus &gt; 6 km (4,092 versus 3,992 listings). The estimate is −0.107427 log points, or <strong>−10.19%</strong>, with <em>t</em> = −12.635316, df = 6,596.183539 and <em>p</em> = 3.53122 × 10<sup>−36</sup>. That subset excludes 7,437 listings.</p>
 <h3>City composition reverses the pooled contrast</h3>
 <p>With each city’s own median, near listings are more expensive in <strong>10 of 15 cities</strong>. The range is −8.58% in Szczecin to +25.32% in Kraków. This compares proximity relative to each market’s distribution. To isolate composition at the same cutoff, we return to the global 3.85 km groups. Warsaw supplies 16.52% of the near group and 40.60% of the far group. Radom contributes 249 near listings and has no far listings.</p>
 <table>
-<caption>Table 5. Near-minus-far contrast at the unchanged 3.85 km cutoff.</caption>
+<caption>Table 4. Near-minus-far contrast at the unchanged 3.85 km cutoff.</caption>
 <thead><tr><th>Comparison</th><th>Cities</th><th>Log contrast</th><th>Geometric difference</th></tr></thead>
 <tbody>
 <tr><td>Pooled, all listings</td><td>15</td><td>−0.086463</td><td>−8.28%</td></tr>
@@ -145,12 +136,12 @@ li { margin-bottom: 1.4mm; }
 
 <section class="page">
 <h3>5.3 Overall conclusions</h3>
-<p><strong>Amenities.</strong> The evidence supports a positive pooled association between POI count and asking price. The per-POI change is small relative to the market’s overall price variation, and city adjustments attenuate the estimated association. City-specific signs differ, so the pooled slope provides a limited description of individual markets.</p>
+<p><strong>Amenities.</strong> The evidence supports a positive pooled association between POI count and asking price. The per-POI change is small relative to the market’s overall price variation. City-specific signs differ, so the pooled slope provides a limited description of individual markets.</p>
 <p><strong>Distance.</strong> Pooled near and far listings differ in mean log price, with lower near-group prices in both distance splits. For the 14 cities with both groups at the global cutoff, the result reverses after standardization. Which cities make up the two groups matters to the direction and practical interpretation of the contrast.</p>
 <p><strong>Statistical and practical significance.</strong> The large sample yields precise nominal estimates and small p-values under the stated assumptions. For perspective, the pooled amenities slope corresponds to roughly 0.28% per POI on the geometric scale, while the pooled distance split compares groups whose geometric means differ by about 1,108 PLN/m². The latter contrast moves in the opposite direction once city weights are shared. Practical interpretation should therefore specify the scale, the comparison groups and the market composition.</p>
 <h3>Limitations and future research</h3>
-<p>This is an observational study of a single month of asking prices from one listing source. The coverage and probability of selection are unknown. Apartment characteristics, neighbourhood conditions and local supply may affect both location-related predictors and price. Even after adjusting for city, within-city confounding can remain. Geographic dependence and relisting under different IDs may affect uncertainty, and the median split discards variation in continuous distance.</p>
-<p>A joint model of POI count and continuous distance could include city effects, nonlinear terms and property characteristics such as size, rooms and building age. Spatial or cluster-aware uncertainty could address dependence at the building or neighbourhood level. Additional months with property-level deduplication and transaction records would help separate market composition, seasonality and the gap between asking and final sale prices. Causal effects would require a design that addresses how properties and amenities come to be located where they are.</p>
+<p>This is an observational study of a single month of asking prices from one listing source. The coverage and probability of selection are unknown. Apartment characteristics, neighbourhood conditions and local supply may affect both location-related predictors and price. Comparing cities does not eliminate within-city confounding. Geographic dependence and relisting under different IDs may affect uncertainty, and the median split discards variation in continuous distance.</p>
+<p>Additional months with property-level deduplication and transaction records would help separate market composition, seasonality and the gap between asking and final sale prices. Causal effects would require a design that addresses how properties and amenities come to be located where they are.</p>
 </section>
 
 <section class="page">
@@ -161,7 +152,6 @@ li { margin-bottom: 1.4mm; }
 <li>Welch, B. L. (1947). The generalization of ‘Student’s’ problem when several different population variances are involved. <em>Biometrika</em>, 34(1–2), 28–35. <a href="https://doi.org/10.1093/biomet/34.1-2.28">DOI</a>.</li>
 <li>Simpson, E. H. (1951). The interpretation of interaction in contingency tables. <em>Journal of the Royal Statistical Society: Series B</em>, 13(2), 238–241. <a href="https://doi.org/10.1111/j.2517-6161.1951.tb00088.x">DOI</a>.</li>
 <li>SciPy developers. <em>Statistical functions</em>. <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html">Linear regression</a> and <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html">two-sample t-test</a>.</li>
-<li>Statsmodels developers. <em>Formula-based ordinary least squares</em>. <a href="https://www.statsmodels.org/stable/generated/statsmodels.formula.api.ols.html">statsmodels documentation</a>.</li>
 </ol>
 <h3>Appendix A. All 15 city markets</h3>
 <table class="compact">
@@ -195,8 +185,6 @@ li { margin-bottom: 1.4mm; }
 <tbody>
 <tr><td>Median / Welch</td><td>−14.116557</td><td>13,911.270437</td><td>6.13281 × 10<sup>−45</sup></td><td>[−0.098469, −0.074458]</td><td>[−9.38%, −7.18%]</td></tr>
 <tr><td>Fixed / Welch</td><td>−12.635316</td><td>6,596.183539</td><td>3.53122 × 10<sup>−36</sup></td><td>[−0.124094, −0.090760]</td><td>[−11.67%, −8.68%]</td></tr>
-<tr><td>Median / Normal</td><td>−14.116557</td><td>—</td><td>3.00311 × 10<sup>−45</sup></td><td>[−0.098468, −0.074459]</td><td>[−9.38%, −7.18%]</td></tr>
-<tr><td>Fixed / Normal</td><td>−12.635316</td><td>—</td><td>1.34851 × 10<sup>−36</sup></td><td>[−0.124091, −0.090763]</td><td>[−11.67%, −8.68%]</td></tr>
 </tbody>
 </table>
 <table class="compact">

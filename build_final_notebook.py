@@ -12,7 +12,7 @@ SOURCES = (
     "02_hypothesis_amenities.ipynb",
     "03_hypothesis_distance.ipynb",
 )
-# Imports shared by the three stages and by the city-adjusted sensitivity check.
+# Imports shared by the three stages.
 IMPORTS = dedent("""\
     import hashlib
     import sys
@@ -25,7 +25,6 @@ IMPORTS = dedent("""\
     import pandas as pd
     import scipy
     import seaborn as sns
-    import statsmodels.formula.api as smf
     from IPython.display import display
     from scipy import stats
 
@@ -33,27 +32,6 @@ IMPORTS = dedent("""\
 
     TEXT_TYPES = {"id": "string", "city": "string"}
     """)
-
-ADJUSTED_MODEL = dedent("""\
-    adjusted_rows = []
-    for response in response_columns:
-        model = smf.ols(f"{response} ~ poiCount + C(city)", data=data).fit()
-        low, high = model.conf_int().loc["poiCount"]
-        adjusted_rows.append({
-            "response": response,
-            "n": int(model.nobs),
-            "pooled_slope": models[response]["slope"],
-            "adjusted_slope": model.params["poiCount"],
-            "classical_se": model.bse["poiCount"],
-            "ci95_low": low,
-            "ci95_high": high,
-            "pooled_r2": models[response]["r_squared"],
-            "adjusted_r2": model.rsquared,
-        })
-    adjusted_results = pd.DataFrame(adjusted_rows).set_index("response")
-    display(adjusted_results)
-    """)
-
 
 def replace_once(cell, old, new):
     if cell.source.count(old) != 1:
@@ -105,13 +83,6 @@ def build():
         ),
         *eda,
         *amenities,
-        nbf.v4.new_markdown_cell(
-            "## City-adjusted amenities sensitivity analysis\n\n"
-            "City fixed effects allow a separate intercept for each market and estimate "
-            "a common within-city POI slope. The intervals use classical standard errors. "
-            "The model adjusts for city-level differences in average price."
-        ),
-        nbf.v4.new_code_cell(ADJUSTED_MODEL),
         *distance,
     ]
     for index, cell in enumerate(cells, start=1):

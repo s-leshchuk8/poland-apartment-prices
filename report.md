@@ -29,7 +29,7 @@ There were **770 listings with zero POIs (4.96%)** and **410 above 100 (2.64%)**
 
 Warsaw contributed **4,431 listings (28.55%, approximately 29%)**, compared with 2,315 (14.92%) for Kraków and 154 (0.99%) for Rzeszów. Warsaw’s median price was 17,123.29 PLN/m² and median distance was 5.63 km. Radom’s corresponding medians were 6,238.06 PLN/m² and 1.77 km. Median POI counts were 16 in Warsaw and 3.5 in Gdynia. Because prices and both predictors vary by city, city is a potential confounder. [City summary](results/eda_city_summary.csv) · [City price distributions](figures/03_prices_by_city.png)
 
-Pooled Pearson correlations of log price with POI count and distance were 0.185765 and 0.122723. The corresponding Spearman correlations were 0.180240 and 0.096574. After subtracting city-specific means, the Pearson correlations were 0.211627 for POIs and −0.299840 for distance. The change of sign for distance motivates the city analysis in Section 5. [Correlation matrices](figures/04_correlation_matrix.png) · [Pooled scatterplots](figures/05_scatterplots.png)
+Pooled Pearson correlations of log price with POI count and distance were 0.185765 and 0.122723. After subtracting city-specific means, the Pearson correlations were 0.211627 for POIs and −0.299840 for distance. The change of sign for distance motivates the city analysis in Section 5. [Pearson correlation matrix](figures/04_correlation_matrix.png) · [Pooled scatterplots](figures/05_scatterplots.png)
 
 ## 4. Hypothesis 1. Amenities and apartment prices
 
@@ -62,7 +62,7 @@ Under sufficiently independent sampling and finite group variances, these sample
 | Median split | 7,767 / 7,754 | −0.086463 | 0.006125 | −14.116557 | 13,911.270437 | $6.13281\times10^{-45}$ | [−0.098469, −0.074458] | −8.2831% [−9.3776%, −7.1753%] |
 | $d<2$ km vs. $d>6$ km | 4,092 / 3,992 | −0.107427 | 0.008502 | −12.635316 | 6,596.183539 | $3.53122\times10^{-36}$ | [−0.124094, −0.090760] | −10.1858% [−11.6703%, −8.6763%] |
 
-Both Welch tests reject equality at the nominal 5% level. Exponentiating the log difference and subtracting 1 gives the relative difference in geometric means. The alternative cutoffs omit 7,437 listings (47.92%), so that row describes a more separated subset. Normal-reference checks produced $z=-14.116557$ and $-12.635316$, with two-sided p-values of $3.00311\times10^{-45}$ and $1.34851\times10^{-36}$ respectively. Their log-scale intervals were [−0.098468, −0.074459] and [−0.124091, −0.090763]. These checks reuse the same observations and assumptions. [Welch estimates](results/distance_welch_tests.csv) · [Normal-reference checks](results/distance_additional_tests.csv) · [Threshold comparison](figures/distance_robustness_comparison.png)
+Both Welch tests reject equality at the nominal 5% level. Exponentiating the log difference and subtracting 1 gives the relative difference in geometric means. The alternative cutoffs omit 7,437 listings (47.92%), so that row describes a more separated subset. [Welch estimates](results/distance_welch_tests.csv) · [Threshold comparison](figures/distance_robustness_comparison.png)
 
 ### City composition and Simpson-type reversal
 
@@ -76,6 +76,6 @@ The descriptive pooled continuous-distance fit is $\widehat{\ln P}=9.386932+0.01
 
 More POIs were associated with higher pooled asking prices on both response scales. The fitted per-POI change was small and POI count explained a limited share of price variation. For distance, the pooled median split showed an 8.28% geometric difference, with lower prices in the near group. The sign flipped after balancing the city composition on common support. Both analyses show why small p-values alone offer limited guidance on practical importance or local market patterns.
 
-The study is observational and covers one month of asking prices on a listing platform. Selection, repeat properties under separate IDs, spatial dependence, apartment condition, floor area, building characteristics and neighbourhood quality can affect the estimates or their uncertainty. City adjustment addresses one source of composition differences. It leaves other differences and possible city-specific relationships in place. The data support associations and offer no identified causal price effects.
+The study is observational and covers one month of asking prices on a listing platform. Selection, repeat properties under separate IDs, spatial dependence, apartment condition, floor area, building characteristics and neighbourhood quality can affect the estimates or their uncertainty. City standardization in the distance analysis addresses one source of composition differences; other differences and city-specific relationships remain. The data support associations and offer no identified causal price effects.
 
-Future work could model POIs and continuous distance jointly, include apartment and building covariates, and allow nonlinear effects or city-specific slopes. Geographically clustered or spatially informed uncertainty estimates would address dependence more directly. Additional months with property-level deduplication and matched transaction data would help evaluate stability and differences between asking and sale prices.
+Additional months with property-level deduplication and matched transaction data would help evaluate stability and differences between asking and sale prices.

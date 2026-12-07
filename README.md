@@ -7,7 +7,7 @@
 ## Фінальний пакет для здачі
 
 - [Фінальний PDF-звіт](final_report.pdf) — 6 сторінок основного тексту, 9 сторінок разом із джерелами та додатками.
-- [Об’єднаний Jupyter Notebook](final_project_notebook.ipynb) — усі три частини, додаткова регресія з фіксованими ефектами міста і збережені результати виконання.
+- [Об’єднаний Jupyter Notebook](final_project_notebook.ipynb) — усі три частини та збережені результати виконання.
 
 Після встановлення залежностей відтворіть ноутбук із кореня репозиторію:
 
@@ -16,7 +16,7 @@ python build_final_notebook.py
 jupyter nbconvert --to notebook --execute --inplace final_project_notebook.ipynb
 ```
 
-Редагований макет PDF збережено в [reports/final_report.html](reports/final_report.html). Для переверстки використайте WeasyPrint 70.0, Pango і шрифти DejaVu:
+Редагований макет PDF збережено в [reports/final_report.html](reports/final_report.html). Поточний PDF надруковано з цього HTML через Chromium. Альтернативно для переверстки можна використати WeasyPrint 70.0, Pango і шрифти DejaVu; після переверстки перевірте сторінки та розриви:
 
 ```sh
 python -m pip install weasyprint==70.0
@@ -41,7 +41,7 @@ weasyprint reports/final_report.html final_report.pdf
 | `data/raw/` | Два оригінальні CSV продажів за січень і лютий 2024 року та ліцензія джерела. Файли доступні після клонування |
 | `data/apartments_jan2024_clean.csv` | Спільний файл для обох гіпотез. Містить 15 521 рядок, без індексу |
 | `figures/` | 13 PNG. П’ять графіків EDA, чотири `amenities_*.png` і чотири `distance_*.png` |
-| `results/` | Дев’ять CSV. Дві таблиці `eda_*.csv`, дві `amenities_*.csv` та п’ять `distance_*.csv` |
+| `results/` | Вісім CSV. Дві таблиці `eda_*.csv`, дві `amenities_*.csv` та чотири `distance_*.csv` |
 | `reports/` | Докладний звіт про гіпотезу 2 у `hypothesis_distance.md` |
 | `report.md` | Фінальний англомовний звіт, що спирається на таблиці та графіки з ноутбуків |
 | `requirements.txt` | Зафіксовані версії залежностей для підготовки, EDA та подальших статистичних моделей |
