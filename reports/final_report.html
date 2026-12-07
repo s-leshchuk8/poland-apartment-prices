@@ -54,6 +54,16 @@ li { margin-bottom: 1.4mm; }
 <tr><td>Distance, km</td><td>4.248463</td><td>3.85</td><td>2.821324</td><td>1.89–6.07</td><td>0.780343</td></tr>
 </tbody>
 </table>
+<p><strong>1.5 × IQR screening.</strong> For price per m², Q1 = 9,905.66 and Q3 = 17,009.56 PLN/m² give fences of −750.19 and 27,665.40 PLN/m². The rule flags 108 listings (0.70%): none below the lower fence and all 108 above the upper fence.</p>
+<table class="compact">
+<caption>Price per m²: descriptive comparison before and after removing potential outliers.</caption>
+<thead><tr><th>Sample</th><th>n</th><th>Mean, PLN/m²</th><th>Median, PLN/m²</th><th>Sample SD, PLN/m²</th></tr></thead>
+<tbody>
+<tr><td>Full sample</td><td>15,521</td><td>13,747.11</td><td>13,158.59</td><td>5,067.84</td></tr>
+<tr><td>Within IQR fences</td><td>15,413</td><td>13,641.48</td><td>13,105.84</td><td>4,924.95</td></tr>
+</tbody>
+</table>
+<p>Excluding flagged listings modestly lowers the mean, median and standard deviation. The IQR rule identifies potential outliers, not proven errors; high asking prices may be valid. The main analysis retains all cleaned listings to represent the full sample and preserve the predefined analysis.</p>
 
 </section>
 
@@ -104,7 +114,7 @@ li { margin-bottom: 1.4mm; }
 <p>The pooled slope amounts to <strong>45.32 PLN/m² per additional POI</strong>. The log-scale slope implies a 0.282739% increase per POI in fitted geometric mean price. POI count alone explains about 5.11% of the variation in price and 3.45% of the variation in log price. Each R² describes variation on its own response scale.</p>
 <h3>City comparisons and model assumptions</h3>
 <p>Separate price-scale fits have positive slopes in eight cities and negative slopes in seven. Łódź has the lowest slope (−25.03 PLN/m² per POI), and Gdynia has the highest (+81.27). These descriptive fits indicate heterogeneity, while differences in sample size and POI ranges limit direct comparisons.</p>
-<p>Residual spread changes across fitted values in both pooled regressions, especially on the log scale. High POI values are sparse, limiting assessment of linearity there, and both Q–Q plots depart from the reference line in the tails. Shared buildings and neighbourhoods may also induce correlated errors. The classical intervals and p-values are nominal. Appendix B supplies the diagnostic plots.</p>
+<p>On the raw-price scale, the upper residual envelope slopes downward as fitted values rise. On the log scale, the negative tail is more prominent at low fitted values; spread also changes. Both raise concern about constant variance, while sparse high-POI observations limit assessment of linearity. Both Q–Q plots show tail departures: the raw-price curve rises above the reference line in much of the lower tail and upper range before turning below it at the extreme, while the log-price curve has a different shape and falls below the line in its upper tail. Residuals use different units (PLN/m² and log units), so their magnitudes are not directly comparable and the plots do not establish that either model is uniformly preferable. Shared buildings and neighbourhoods may induce correlated errors; classical intervals and p-values are nominal. Appendix B supplies the plots.</p>
 </section>
 
 <section class="page">
